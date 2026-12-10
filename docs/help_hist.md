@@ -2,6 +2,7 @@ All releases are beta (0.x). Earlier builds had a different working name; number
 
 | Version | Name | Changes |
 | --- | --- | --- |
+| 0.22.1 (10 Dec 2026) | Thistle Plot | Data table fixes: a selection made with Shift+arrows (or a drag) across the boundary between two groups no longer takes in extra columns, so Delete, copy and paste touch only the highlighted cells; a selection in one dataset no longer decides which row or group −Row / −Grp remove after you switch to another dataset |
 | 0.22.0 (10 Dec 2026) | Thistle Plot | Data table: copying and pasting a block of cells works again (also in Safari); Shift+arrow keys select cells; the pane dividers no longer stay stuck to the pointer after a resize; drag the edge of a group or Row header to resize columns (double-click to fit); −Grp and −Row remove the selected or clicked group/row instead of always the last one |
 | 0.21.0 (27 Nov 2026) | Thistle Plot | Choose a group colour scheme or edit individual colours in the Plot options. Each figure keeps its own colours for app-style export. |
 | 0.20.1 (24 Nov 2026) | Thistle Plot | Work started in the moment before your last session reopens (pasted data, an opened CSV, a test run) is no longer thrown away: it stays in front and the reopened tables, results and figures are added after it |

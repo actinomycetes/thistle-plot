@@ -111,3 +111,34 @@ test('−Grp and −Row delete the selected groups and rows (not only the last);
   assert.deepStrictEqual(await p.evaluate(() => G.groups.map(x => x.name)), before.g.slice(0, 2));
   assert.deepStrictEqual(app.errors, []);
 });
+
+test('Shift+arrows across a group boundary select only the cells between the two corners (review of v0.22.0)', async () => {
+  await reset();
+  const before = await p.evaluate(() => JSON.stringify(G.groups.map(g => g.data)));
+  await cell(0, 0, 2).click(); // last replicate of the first group
+  await p.keyboard.press('Shift+ArrowDown'); await p.keyboard.press('Shift+ArrowRight');
+  const sel = await p.evaluate(() => ({ n: document.querySelectorAll('#dtbl .sel-cell').length, v: document.activeElement.value,
+    exp: [0, 1].map(row => [G.groups[0].data[row][2], G.groups[1].data[row][0]].join('\t')).join('\n') }));
+  assert.strictEqual(sel.n, 4, 'two rows × two columns are highlighted');
+  assert.strictEqual(sel.v, sel.exp, 'copy holds the same 2 × 2 block');
+  await p.keyboard.press('Delete');
+  const after = await p.evaluate(() => G.groups.map(g => g.data));
+  const exp = JSON.parse(before);
+  for (const row of [0, 1]) { exp[0][row][2] = ''; exp[1][row][0] = ''; }
+  assert.deepStrictEqual(after, exp, 'Delete clears only those four cells');
+});
+
+test('a selection in one dataset does not choose the row or group that −Row / −Grp delete in another', async () => {
+  await reset();
+  await p.evaluate(() => { while (datasets.length > 1) removeDataset(datasets.length - 1); });
+  await cell(0, 0, 0).click(); await p.keyboard.press('Shift+ArrowDown'); // rows 1–2 selected in dataset A
+  await p.evaluate(() => { addDataset(); loadExample(); });
+  const b = await p.evaluate(() => ({ rows: G.nRows, groups: G.groups.length, first: G.rowNames[0], g0: G.groups[0].name, last: G.rowNames[G.nRows - 1], gl: G.groups[G.groups.length - 1].name }));
+  await p.evaluate(() => { gDelRow(); gDelGroup(); });
+  const a = await p.evaluate(() => ({ rows: G.rowNames.slice(), groups: G.groups.map(g => g.name), ds: activeDS }));
+  assert.strictEqual(a.ds, 1);
+  assert.strictEqual(a.rows.length, b.rows - 1); assert.strictEqual(a.groups.length, b.groups - 1);
+  assert.ok(a.rows.includes(b.first) && !a.rows.includes(b.last), 'the last row was removed, not the first: ' + JSON.stringify(a.rows));
+  assert.ok(a.groups.includes(b.g0) && !a.groups.includes(b.gl), 'the last group was removed, not the first');
+  await p.evaluate(() => { while (datasets.length > 1) removeDataset(datasets.length - 1); });
+});
