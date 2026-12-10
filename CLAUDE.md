@@ -67,7 +67,9 @@ tested on iPad and decides to leave beta; after that, MAJOR only for changes tha
   Column widths are CSS variables `--cw{g}` / `--rnw` on `#dtbl` (`startColResize`, `autoFitCol`; saved as group `w` and
   `rowNameW`). −Grp/−Row delete what `_gridTarget` returns (selection, else last clicked cell/header, else the last one).
   Selection bounds come only from `_selBounds()` (each corner flattened to g*nReps+r BEFORE min/max; v0.22.1), and
-  `_resetGridSel()` runs whenever another table is shown or G is replaced (`restoreDataset`, `applyG`, imports).
+  `_resetGridSel()` runs whenever another table is shown, G is replaced or its shape changes (`restoreDataset`, `applyG`,
+  imports, `onRepsChange`, shrinking `onGrpsChange`, `initData`, undo/redo; v0.22.2). The proxy has `tabIndex=-1` and
+  counts as the last used grid element only while a block is selected.
 - **Menus:** `ANALYSIS_TYPES` (statistical tests, `#asel`) and `PLOT_TYPES` (`#psel`); option panels are built by
   `renderAnalysisOpts` / `renderPlotOpts`; test descriptions in `HINTS`, option explanations in `OPT_HINTS` (referenced by `data-hint`); example datasets in
   `EXAMPLE_FOR_TEST`, `EXAMPLE_FOR_PLOT`, `EXAMPLE_GEN` (seeded with `_mulberry32`).

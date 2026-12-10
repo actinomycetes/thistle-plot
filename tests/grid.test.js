@@ -145,3 +145,15 @@ test('a selection in one dataset does not choose the row or group that −Row / 
   assert.ok(a.groups.includes(b.g0) && !a.groups.includes(b.gl), 'the last group was removed, not the first');
   await p.evaluate(() => { while (datasets.length > 1) removeDataset(datasets.length - 1); });
 });
+
+test('after the replicate count changes, an old selection no longer decides which group −Grp removes (review of v0.22.1)', async () => {
+  await reset();
+  const names = await p.evaluate(() => G.groups.map(g => g.name));
+  await cell(0, 0, 1).click(); await p.keyboard.press('Shift+ArrowDown'); // two cells of the first group, 2nd replicate
+  await p.locator('#n-reps').fill('1'); await p.locator('#n-reps').press('Tab');
+  assert.strictEqual(await p.evaluate(() => G.nReps), 1);
+  await p.locator('button', { hasText: '−Grp' }).click();
+  const left = await p.evaluate(() => G.groups.map(g => g.name));
+  // the old selection no longer describes the table, so nothing is selected: −Grp removes the last group
+  assert.deepStrictEqual(left, names.slice(0, -1), 'kept ' + JSON.stringify(left));
+});
