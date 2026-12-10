@@ -2,6 +2,7 @@ All releases are beta (0.x). Earlier builds had a different working name; number
 
 | Version | Name | Changes |
 | --- | --- | --- |
+| 0.22.3 (10 Dec 2026) | Thistle Plot | Data table fix: after Undo or Redo the selected block stays selected when the table keeps its shape, so copy, Delete, Undo, paste puts the values back in the same cells (it pasted into the first group's cells in v0.22.2); a paste or key press with no block selected is ignored instead of landing in the top-left cell |
 | 0.22.2 (10 Dec 2026) | Thistle Plot | Data table fix: changing Reps/group or Groups, or using Undo/Redo, now clears the cell selection, so −Grp and −Row no longer remove a neighbouring group (for example Treatment A instead of Control) chosen by a selection made before the table changed shape |
 | 0.22.1 (10 Dec 2026) | Thistle Plot | Data table fixes: a selection made with Shift+arrows (or a drag) across the boundary between two groups no longer takes in extra columns, so Delete, copy and paste touch only the highlighted cells; a selection in one dataset no longer decides which row or group −Row / −Grp remove after you switch to another dataset |
 | 0.22.0 (10 Dec 2026) | Thistle Plot | Data table: copying and pasting a block of cells works again (also in Safari); Shift+arrow keys select cells; the pane dividers no longer stay stuck to the pointer after a resize; drag the edge of a group or Row header to resize columns (double-click to fit); −Grp and −Row remove the selected or clicked group/row instead of always the last one |

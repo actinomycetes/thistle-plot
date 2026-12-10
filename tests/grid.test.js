@@ -157,3 +157,30 @@ test('after the replicate count changes, an old selection no longer decides whic
   // the old selection no longer describes the table, so nothing is selected: −Grp removes the last group
   assert.deepStrictEqual(left, names.slice(0, -1), 'kept ' + JSON.stringify(left));
 });
+
+test('copy, Delete, Undo, paste with the keyboard puts the block back where it was and leaves other cells alone (review of v0.22.2)', async () => {
+  for (const redoToo of [false, true]) {
+    await reset();
+    const before = await p.evaluate(() => JSON.stringify(G.groups.map(g => g.data)));
+    await cell(1, 0, 0).click(); await p.keyboard.press('Shift+ArrowDown'); // first two values of Treatment A, Rep1
+    await p.keyboard.press(`${MOD}+c`); await p.keyboard.press('Delete');
+    await p.keyboard.press(`${MOD}+z`);
+    if (redoToo) { await p.keyboard.press(`${MOD}+y`); await p.keyboard.press(`${MOD}+z`); }
+    assert.strictEqual(await p.evaluate(() => JSON.stringify(G.groups.map(g => g.data))), before, 'Undo restores the values');
+    await p.keyboard.press(`${MOD}+v`); await p.waitForTimeout(150);
+    assert.strictEqual(await p.evaluate(() => JSON.stringify(G.groups.map(g => g.data))), before, 'the paste lands on the same Treatment A cells; Control is unchanged');
+  }
+});
+
+test('with no block selected, the hidden copy box ignores paste and Delete', async () => {
+  await reset();
+  const before = await p.evaluate(() => JSON.stringify(G.groups.map(g => g.data)));
+  await cell(1, 0, 0).click(); await p.keyboard.press('Shift+ArrowDown'); await p.keyboard.press(`${MOD}+c`);
+  // _resetGridSel() also moves focus out of the box; check that it does, then check the fallback guard on its own
+  assert.notStrictEqual(await p.evaluate(() => { _resetGridSel(); return document.activeElement.id; }), 'grid-clip');
+  await cell(1, 0, 0).click(); await p.keyboard.press('Shift+ArrowDown');
+  await p.evaluate(() => { gridSel = { active: false, startG: -1, startRow: -1, startR: -1, endG: -1, endRow: -1, endR: -1 }; }); // selection gone, focus left in the box
+  assert.strictEqual(await p.evaluate(() => document.activeElement.id), 'grid-clip');
+  await p.keyboard.press(`${MOD}+v`); await p.keyboard.press('Delete'); await p.keyboard.type('9'); await p.waitForTimeout(150);
+  assert.strictEqual(await p.evaluate(() => JSON.stringify(G.groups.map(g => g.data))), before);
+});
