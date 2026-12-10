@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Thistle Plot v0.21.0 (Beta)</title>
+<title>Thistle Plot v0.22.3 (Beta)</title>
 <!-- Thistle suite icon: the thistle with a badge per app (Thistle Plot: a table) -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cg%20transform%3D%22translate%28-1%200%29%20scale%281.08%29%22%3E%3Cg%20stroke%3D%22%23a855f7%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M12%2010V2%22%2F%3E%3Cpath%20d%3D%22M12%2010L7%203%22%2F%3E%3Cpath%20d%3D%22M12%2010L17%203%22%2F%3E%3Cpath%20d%3D%22M12%2010L4.5%206%22%2F%3E%3Cpath%20d%3D%22M12%2010L19.5%206%22%2F%3E%3Cpath%20d%3D%22M12%2010L9.5%202.3%22%2F%3E%3Cpath%20d%3D%22M12%2010L14.5%202.3%22%2F%3E%3C%2Fg%3E%3Cellipse%20cx%3D%2212%22%20cy%3D%2213.5%22%20rx%3D%225%22%20ry%3D%224.2%22%20fill%3D%22%2322c55e%22%2F%3E%3Cg%20fill%3D%22%2315803d%22%3E%3Ccircle%20cx%3D%229.7%22%20cy%3D%2212.7%22%20r%3D%22.95%22%2F%3E%3Ccircle%20cx%3D%2212.3%22%20cy%3D%2211.9%22%20r%3D%22.95%22%2F%3E%3Ccircle%20cx%3D%2214.7%22%20cy%3D%2213.3%22%20r%3D%22.95%22%2F%3E%3Ccircle%20cx%3D%2210.8%22%20cy%3D%2215.3%22%20r%3D%22.95%22%2F%3E%3Ccircle%20cx%3D%2213.5%22%20cy%3D%2215.5%22%20r%3D%22.95%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M12%2017.5V25%22%20stroke%3D%22%2316a34a%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M12%2021.5c-2.5-.5-4.5-2-5.5-4M12%2021c2.5-.5%204.3-1.8%205.3-3.8%22%20stroke%3D%22%2316a34a%22%20stroke-width%3D%221.4%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3Crect%20x%3D%2214%22%20y%3D%2215%22%20width%3D%2217%22%20height%3D%2216%22%20rx%3D%222.5%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%232563eb%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22M14%2017.5a2.5%202.5%200%200%201%202.5-2.5h12a2.5%202.5%200%200%201%202.5%202.5v3h-17z%22%20fill%3D%22%232563eb%22%2F%3E%3Cpath%20d%3D%22M14%2025.7h17M22.5%2020.5v10.5%22%20stroke%3D%22%232563eb%22%20stroke-width%3D%221.8%22%2F%3E%3C%2Fsvg%3E">
 <link rel="apple-touch-icon" href="data:image/png;base64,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">
@@ -35,6 +35,7 @@ body{background:var(--bg);color:var(--tx);font-family:system-ui,sans-serif;font-
 .restore-note.fade{opacity:0}
 #hdr .badge.beta{background:#7c2d12;color:#fed7aa} /* same warning colours in both themes, as in Thistle Flow */
 #hdr .spacer{flex:1}
+body.dragging-divider{user-select:none;-webkit-user-select:none}
 .hdr-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.hdr-actions.right{margin-left:auto}
 .sep{width:1px;height:22px;background:var(--bd);margin:0 3px;flex:none}
 .btn{background:var(--surf2);border:1px solid var(--bd);color:var(--tx);padding:5px 11px;border-radius:5px;cursor:pointer;font-size:12px;white-space:nowrap}
@@ -55,9 +56,9 @@ select.exp-style{width:auto;flex:none;font-size:11px;padding:2px 22px 2px 6px;bo
 #main{display:flex;flex:1;overflow:hidden}
 
 /* Resize handle (vertical, left/right split) */
-.vsplit{width:5px;cursor:col-resize;background:var(--bd);flex-shrink:0;transition:background .15s}
+.vsplit{touch-action:none;width:5px;cursor:col-resize;background:var(--bd);flex-shrink:0;transition:background .15s}
 .vsplit:hover,.vsplit.dragging{background:var(--ac)}
-.hsplit{height:5px;cursor:row-resize;background:var(--bd);flex-shrink:0;transition:background .15s}
+.hsplit{touch-action:none;height:5px;cursor:row-resize;background:var(--bd);flex-shrink:0;transition:background .15s}
 .hsplit:hover,.hsplit.dragging{background:var(--ac)}
 
 /* Left panel */
@@ -105,6 +106,9 @@ select option{background:var(--surf);color:var(--tx)}
 #dtbl input.rep{color:var(--mu);text-align:center}
 #dtbl input.rn{color:#a78bfa;text-align:left;width:80px}
 #dtbl input:focus{background:var(--focus-bg);outline:none}
+#dtbl th.grp-hdr,#dtbl th.rn-hdr{position:relative}
+#dtbl .col-grip{position:absolute;top:0;right:0;width:7px;height:100%;cursor:col-resize;z-index:3;touch-action:none}
+#dtbl .col-grip:hover,#dtbl .col-grip.dragging{background:var(--ac);opacity:.5}
 #dtbl th.grp-hdr{background:var(--surf2);text-align:center;font-weight:700}
 #dtbl th.rep-hdr{background:var(--surf);text-align:center;font-size:11px}
 #dtbl td.rnum{background:var(--surf);color:var(--mu);font-size:11px;padding:4px 5px;text-align:center;user-select:none;min-width:24px}
@@ -213,7 +217,7 @@ input[type=checkbox]{width:auto;margin-right:4px;accent-color:var(--ac)}
   <svg class="app-logo" width="30" height="30" viewBox="0 0 32 32" aria-hidden="true" style="flex:none"><g transform="translate(-1 0) scale(1.08)"><g stroke="#a855f7" stroke-width="1.6" stroke-linecap="round"><path d="M12 10V2"/><path d="M12 10L7 3"/><path d="M12 10L17 3"/><path d="M12 10L4.5 6"/><path d="M12 10L19.5 6"/><path d="M12 10L9.5 2.3"/><path d="M12 10L14.5 2.3"/></g><ellipse cx="12" cy="13.5" rx="5" ry="4.2" fill="#22c55e"/><g fill="#15803d"><circle cx="9.7" cy="12.7" r=".95"/><circle cx="12.3" cy="11.9" r=".95"/><circle cx="14.7" cy="13.3" r=".95"/><circle cx="10.8" cy="15.3" r=".95"/><circle cx="13.5" cy="15.5" r=".95"/></g><path d="M12 17.5V25" stroke="#16a34a" stroke-width="1.8" stroke-linecap="round"/><path d="M12 21.5c-2.5-.5-4.5-2-5.5-4M12 21c2.5-.5 4.3-1.8 5.3-3.8" stroke="#16a34a" stroke-width="1.4" fill="none" stroke-linecap="round"/></g><rect x="14" y="15" width="17" height="16" rx="2.5" fill="#ffffff" stroke="#2563eb" stroke-width="2"/><path d="M14 17.5a2.5 2.5 0 0 1 2.5-2.5h12a2.5 2.5 0 0 1 2.5 2.5v3h-17z" fill="#2563eb"/><path d="M14 25.7h17M22.5 20.5v10.5" stroke="#2563eb" stroke-width="1.8"/></svg>
   <span class="title">Thistle Plot</span>
   <span class="badge beta">BETA</span>
-  <span class="badge" id="app-version" title="Version">v0.21.0</span>
+  <span class="badge" id="app-version" title="Version">v0.22.3</span>
   <div class="hdr-actions">
     <button class="btn btn-pri" onclick="document.getElementById('fi-csv').click()" title="Import a table of numbers from a CSV file (or paste from a spreadsheet with Ctrl/Cmd+V)">⬆ Open CSV…</button>
     <span class="sep"></span>
@@ -241,9 +245,9 @@ input[type=checkbox]{width:auto;margin-right:4px;accent-color:var(--ac)}
         <div class="grid-toolbar">
           <span class="lbl">Data</span>
           <button class="btn-sm" onclick="gAddGroup()">+Grp</button>
-          <button class="btn-sm" onclick="gDelGroup()">−Grp</button>
+          <button class="btn-sm" onclick="gDelGroup()" title="Delete the selected group(s): the groups of the selected cells or the group you clicked in (the last group if nothing is selected)">−Grp</button>
           <button class="btn-sm" onclick="gAddRow()">+Row</button>
-          <button class="btn-sm" onclick="gDelRow()">−Row</button>
+          <button class="btn-sm" onclick="gDelRow()" title="Delete the selected row(s): the rows of the selected cells or the row you clicked in (the last row if nothing is selected)">−Row</button>
           <button class="btn-sm" onclick="transposeTable()" title="Swap rows and columns: each row becomes a group and each group (replicate column) becomes a row">⇄ Transpose</button>
           <button class="btn-sm" id="btn-undo" onclick="undoAction()" disabled title="Undo (Ctrl+Z)">↩ Undo</button>
           <button class="btn-sm" id="btn-redo" onclick="redoAction()" disabled title="Redo (Ctrl+Y)">↪ Redo</button>
@@ -265,7 +269,7 @@ input[type=checkbox]{width:auto;margin-right:4px;accent-color:var(--ac)}
     </div>
 
     <!-- HORIZONTAL SPLIT (data/options) -->
-    <div class="hsplit" id="ls" onmousedown="startLHSplit(event)"></div>
+    <div class="hsplit" id="ls" onpointerdown="startLHSplit(event)"></div>
 
     <!-- OPTIONS sub-pane -->
     <div id="opts-pane">
@@ -295,7 +299,7 @@ input[type=checkbox]{width:auto;margin-right:4px;accent-color:var(--ac)}
   </div>
 
   <!-- VERTICAL SPLIT -->
-  <div class="vsplit" id="vs" onmousedown="startVSplit(event)"></div>
+  <div class="vsplit" id="vs" onpointerdown="startVSplit(event)"></div>
 
   <!-- RIGHT PANEL -->
   <div id="rpanel">
@@ -306,7 +310,7 @@ input[type=checkbox]{width:auto;margin-right:4px;accent-color:var(--ac)}
     </div>
 
     <!-- HORIZONTAL SPLIT -->
-    <div class="hsplit" id="hs" onmousedown="startHSplit(event)"></div>
+    <div class="hsplit" id="hs" onpointerdown="startHSplit(event)"></div>
 
     <!-- STATS PANE (bottom) -->
     <div id="stats-pane">
@@ -357,17 +361,23 @@ function pushUndo(){
   redoStack=[];
   updateUndoButtons();
 }
+// Undo / Redo keep the cell selection when the table keeps its shape (e.g. undoing a Delete), else forget it:
+// cells are addressed as group*nReps+replicate, so after a shape change an old selection would point elsewhere.
+const _gridShape=()=>G.nReps+'x'+G.groups.length+'x'+G.nRows;
+function _keepSelIfSameShape(shape){if(_gridShape()!==shape)_resetGridSel();}
 function undoAction(){
   if(!undoStack.length)return;
   redoStack.push(JSON.stringify(G));
-  G=JSON.parse(undoStack.pop());
+  const shape=_gridShape();G=JSON.parse(undoStack.pop());_keepSelIfSameShape(shape);
   renderGrid();document.getElementById('n-reps').value=G.nReps;document.getElementById('n-grps').value=G.groups.length;updateUndoButtons();
+  if(_isGridProxy(document.activeElement))_armGridClipboard(); // the selected block now holds the restored values
 }
 function redoAction(){
   if(!redoStack.length)return;
   undoStack.push(JSON.stringify(G));
-  G=JSON.parse(redoStack.pop());
+  const shape=_gridShape();G=JSON.parse(redoStack.pop());_keepSelIfSameShape(shape);
   renderGrid();document.getElementById('n-reps').value=G.nReps;document.getElementById('n-grps').value=G.groups.length;updateUndoButtons();
+  if(_isGridProxy(document.activeElement))_armGridClipboard(); // the selected block now holds the restored values
 }
 function updateUndoButtons(){
   const ub=document.getElementById('btn-undo'),rb=document.getElementById('btn-redo');
@@ -1647,6 +1657,7 @@ function switchDataset(idx){
 }
 
 function restoreDataset(idx){
+  _resetGridSel();
   const ds=datasets[idx];
   if(ds.G){
     G=JSON.parse(JSON.stringify(ds.G));
@@ -1678,7 +1689,7 @@ function initData(){
     const reps=Array.from({length:nr},(_,k)=>`Rep${k+1}`);
     G.groups.push({name:`Group${i+1}`,reps,data:[]});
   }
-  G.nReps=nr;
+  _resetGridSel();G.nReps=nr;
   G.nRows=G.nRows||6;
   G.rowNames=Array.from({length:G.nRows},(_,i)=>G.rowNames[i]||`Row ${i+1}`);
   for(const g of G.groups){
@@ -1693,10 +1704,10 @@ const VIRT_MIN=300,VBUF=40;
 let _rowH=25,_hdrH=50,_vStart=0,_vEnd=0,_virt=false;
 function _rowHTML(row){
   const nG=G.groups.length,nR=G.nReps;
-  let h=`<tr class="dr"><td class="rnum">${row+1}</td><td style="padding:0"><input class="rn" data-row="${row}" value="${_esc(G.rowNames[row])}" onchange="G.rowNames[${row}]=this.value" style="width:80px;border:none;background:transparent;padding:4px 6px"></td>`;
+  let h=`<tr class="dr"><td class="rnum">${row+1}</td><td style="padding:0"><input class="rn" data-row="${row}" value="${_esc(G.rowNames[row])}" onchange="G.rowNames[${row}]=this.value" style="width:var(--rnw,80px);border:none;background:transparent;padding:4px 6px"></td>`;
   for(let g=0;g<nG;g++)for(let r=0;r<nR;r++){
     const val=G.groups[g].data[row]?.[r]??'';
-    h+=`<td style="padding:0"><input type="text" class="${isCellInSel(g,row,r)?'sel-cell':''}" value="${_esc(val)}" data-g="${g}" data-row="${row}" data-r="${r}" onchange="onCell(this,${g},${row},${r})" onmousedown="gridSelStart(event,${g},${row},${r})" onmouseover="gridSelMove(event,${g},${row},${r})" style="width:72px"></td>`;
+    h+=`<td style="padding:0"><input type="text" class="${isCellInSel(g,row,r)?'sel-cell':''}" style="width:var(--cw${g},72px)" value="${_esc(val)}" data-g="${g}" data-row="${row}" data-r="${r}" onchange="onCell(this,${g},${row},${r})" onmousedown="gridSelStart(event,${g},${row},${r})" onmouseover="gridSelMove(event,${g},${row},${r})" style="width:72px"></td>`;
   }
   return h+'</tr>';
 }
@@ -1706,14 +1717,44 @@ function _gridWindow(){
   const start=Math.max(0,Math.floor(top/_rowH)-VBUF);
   return[start,Math.min(G.nRows,start+vis+2*VBUF)];
 }
+// Column widths: each group's replicate columns share a width (G.groups[g].w, px) and the row names have their own
+// (G.rowNameW). They are kept with the table (project files, kept session) and applied as CSS variables, so dragging a
+// header's edge resizes the columns live without redrawing the table.
+const COLW_MIN=36,COLW_MAX=480;
+function _applyColWidths(){
+  const t=document.getElementById('dtbl');if(!t)return;
+  G.groups.forEach((g,i)=>{if(g.w>0)t.style.setProperty('--cw'+i,g.w+'px');else t.style.removeProperty('--cw'+i);});
+  for(let i=G.groups.length;i<G.groups.length+8;i++)t.style.removeProperty('--cw'+i);
+  if(G.rowNameW>0)t.style.setProperty('--rnw',G.rowNameW+'px');else t.style.removeProperty('--rnw');
+}
+function startColResize(e,g){
+  e.stopPropagation();
+  const grip=e.currentTarget,x0=e.clientX,nR=Math.max(1,G.nReps);
+  const w0=g<0?(G.rowNameW||80):(G.groups[g]?.w||72);
+  _dragDivider(e,grip,ev=>{
+    const w=Math.round(Math.max(COLW_MIN,Math.min(COLW_MAX,w0+(ev.clientX-x0)/(g<0?1:nR))));
+    if(g<0)G.rowNameW=w;else if(G.groups[g])G.groups[g].w=w;
+    _applyColWidths();
+  });
+}
+// Double-click a header's edge: fit the column(s) to the group name (or to the row names)
+function autoFitCol(g){
+  const c=document.createElement('canvas').getContext('2d');
+  if(g<0){c.font='12px system-ui';const w=Math.max(0,...G.rowNames.slice(0,2000).map(n=>c.measureText(String(n??'')).width));G.rowNameW=Math.round(Math.max(COLW_MIN,Math.min(COLW_MAX,w+18)));}
+  else if(G.groups[g]){c.font='700 12px system-ui';const nR=Math.max(1,G.nReps);
+    const need=Math.max(c.measureText(G.groups[g].name).width+18,...G.groups[g].reps.map(r=>c.measureText(String(r??'')).width*0.95+14));
+    G.groups[g].w=Math.round(Math.max(COLW_MIN,Math.min(COLW_MAX,Math.max(need/nR,c.measureText('0.000000').width+16))));}
+  _applyColWidths();if(typeof keepSoon==='function')keepSoon();
+}
 function renderGrid(){
   const tbody=document.getElementById('dtbody');
   const nG=G.groups.length,nR=G.nReps,nRows=G.nRows;
-  let hdr1='<tr class="h1"><th style="min-width:28px;background:var(--surf)"></th><th style="background:var(--surf);padding:4px 6px;font-size:11px;color:var(--mu)">Row</th>';
-  for(let g=0;g<nG;g++)hdr1+=`<th class="grp-hdr" colspan="${nR}" style="padding:0"><input class="grp" value="${_esc(G.groups[g].name)}" onchange="G.groups[${g}].name=this.value" style="width:${nR*73}px"></th>`;
+  _applyColWidths();
+  let hdr1='<tr class="h1"><th style="min-width:28px;background:var(--surf)"></th><th class="rn-hdr" style="background:var(--surf);padding:4px 6px;font-size:11px;color:var(--mu)">Row<span class="col-grip" onpointerdown="startColResize(event,-1)" ondblclick="autoFitCol(-1)" title="Drag to change the width of the row names; double-click to fit them"></span></th>';
+  for(let g=0;g<nG;g++)hdr1+=`<th class="grp-hdr" colspan="${nR}" style="padding:0"><input class="grp" data-gi="${g}" value="${_esc(G.groups[g].name)}" onchange="G.groups[${g}].name=this.value" style="width:calc(var(--cw${g},72px) * ${nR} + ${nR-1}px)"><span class="col-grip" onpointerdown="startColResize(event,${g})" ondblclick="autoFitCol(${g})" title="Drag to change the width of this group's columns; double-click to fit the name"></span></th>`;
   hdr1+='</tr>';
   let hdr2='<tr class="h2"><th style="background:var(--surf)"></th><th style="background:var(--surf)"></th>';
-  for(let g=0;g<nG;g++)for(let r=0;r<nR;r++)hdr2+=`<th class="rep-hdr" style="padding:0"><input class="rep" value="${_esc(G.groups[g].reps[r])}" onchange="G.groups[${g}].reps[${r}]=this.value" style="width:72px;border:none;background:transparent;color:var(--mu);text-align:center;font-size:11px;padding:3px 4px"></th>`;
+  for(let g=0;g<nG;g++)for(let r=0;r<nR;r++)hdr2+=`<th class="rep-hdr" style="padding:0"><input class="rep" value="${_esc(G.groups[g].reps[r])}" onchange="G.groups[${g}].reps[${r}]=this.value" style="width:var(--cw${g},72px);border:none;background:transparent;color:var(--mu);text-align:center;font-size:11px;padding:3px 4px"></th>`;
   hdr2+='</tr>';
   _virt=nRows>VIRT_MIN;
   let body='';
@@ -1754,6 +1795,7 @@ function onCell(el,g,row,r){
 
 function onRepsChange(){
   const nr=Math.max(1,parseInt(document.getElementById('n-reps').value)||1);
+  if(nr!==G.nReps)_resetGridSel(); // cells are addressed as group*nReps+replicate: an old selection would point elsewhere
   G.nReps=nr;
   for(const g of G.groups){
     g.reps=Array.from({length:nr},(_,k)=>g.reps[k]||`Rep${k+1}`);
@@ -1764,6 +1806,7 @@ function onRepsChange(){
 
 function onGrpsChange(){
   const ng=Math.max(1,parseInt(document.getElementById('n-grps').value)||1);
+  if(ng<G.groups.length)_resetGridSel();
   while(G.groups.length<ng){
     const i=G.groups.length;
     G.groups.push({name:`Group${i+1}`,reps:Array.from({length:G.nReps},(_,k)=>`Rep${k+1}`),data:Array.from({length:G.nRows},()=>Array(G.nReps).fill(''))});
@@ -1773,18 +1816,54 @@ function onGrpsChange(){
 }
 
 function gAddGroup(){pushUndo();document.getElementById('n-grps').value=G.groups.length+1;onGrpsChange()}
-function gDelGroup(){if(G.groups.length>1){pushUndo();document.getElementById('n-grps').value=G.groups.length-1;onGrpsChange()}}
+// −Grp / −Row delete what is selected: the groups / rows covered by the selected cells, or the group / row of the cell,
+// group name or row name last used in the table; with nothing used yet, the last group / row. Undo brings them back.
+let _gridLastEl=null;
+document.addEventListener('focusin',e=>{const t=e.target;if(t&&((_isGridProxy(t)&&_selIsMulti())||(t.closest&&t.closest('#dtbl'))))_gridLastEl=t;});
+function _gridTarget(kind){ // kind 'g' or 'row' → sorted unique indices
+  const el=_gridLastEl,uniq=a=>[...new Set(a)].sort((x,y)=>x-y);
+  const selRange=()=>{const {minRow,maxRow,minAbs:a0,maxAbs:a1}=_selBounds();
+    return kind==='g'?uniq(Array.from({length:a1-a0+1},(_,k)=>Math.floor((a0+k)/G.nReps))):Array.from({length:maxRow-minRow+1},(_,k)=>minRow+k);};
+  if(el&&gridSel.startG>=0&&(_isGridProxy(el)||(el.dataset.g!==undefined&&isCellInSel(+el.dataset.g,+el.dataset.row,+el.dataset.r))))return selRange();
+  if(el&&el.dataset.g!==undefined)return[kind==='g'?+el.dataset.g:+el.dataset.row];
+  if(el&&kind==='g'&&el.dataset.gi!==undefined)return[+el.dataset.gi];
+  if(el&&kind==='row'&&el.classList.contains('rn'))return[+el.dataset.row];
+  return[kind==='g'?G.groups.length-1:G.nRows-1];
+}
+function gDelGroup(){
+  const del=_gridTarget('g').filter(g=>g>=0&&g<G.groups.length);
+  if(!del.length)return;
+  if(del.length>=G.groups.length){showDataNote('The table needs at least one group: select fewer groups to delete.');return;}
+  pushUndo();const names=del.map(g=>G.groups[g].name);
+  for(const g of [...del].reverse())G.groups.splice(g,1);
+  document.getElementById('n-grps').value=G.groups.length;
+  _resetGridSel();
+  renderGrid();onTypeChange();onPlotTypeChange();
+  showDataNote(`Deleted ${del.length===1?`group “${names[0]}”`:`${del.length} groups`} (undo with Ctrl/Cmd+Z)`);
+}
 function gAddRow(){pushUndo();G.nRows++;G.rowNames.push(`Row ${G.nRows}`);for(const g of G.groups)g.data.push(Array(G.nReps).fill(''));renderGrid()}
-function gDelRow(){if(G.nRows>1){pushUndo();G.nRows--;G.rowNames.pop();for(const g of G.groups)g.data.pop();renderGrid()}}
+function gDelRow(){
+  const del=_gridTarget('row').filter(r=>r>=0&&r<G.nRows);
+  if(!del.length)return;
+  if(del.length>=G.nRows){showDataNote('The table needs at least one row: select fewer rows to delete.');return;}
+  pushUndo();const names=del.map(r=>G.rowNames[r]||`Row ${r+1}`);
+  for(const r of [...del].reverse()){G.rowNames.splice(r,1);for(const g of G.groups)g.data.splice(r,1);}
+  G.nRows-=del.length;
+  _resetGridSel();
+  renderGrid();
+  showDataNote(`Deleted ${del.length===1?`row “${names[0]}”`:`${del.length} rows`} (undo with Ctrl/Cmd+Z)`);
+}
 
 // Multi-cell paste (tab-separated text from a spreadsheet)
 document.addEventListener('paste', e=>{
   const active=document.activeElement;
-  if(!active||!active.closest('#dtbl'))return;
+  const viaProxy=_isGridProxy(active);
+  if(!active||!(viaProxy||active.closest('#dtbl')))return;
+  if(viaProxy&&!_selIsMulti()){e.preventDefault();return;} // no block selected: never guess where to paste
   const clip=e.clipboardData.getData('text');
   const intoNames=active.classList.contains('rn');
   // Pasting into a selected block starts at its top-left cell, wherever the drag began
-  const inSel=!intoNames&&active.dataset.g!==undefined&&_selIsMulti()&&isCellInSel(+active.dataset.g,+active.dataset.row,+active.dataset.r);
+  const inSel=viaProxy?gridSel.startG>=0:!intoNames&&active.dataset.g!==undefined&&_selIsMulti()&&isCellInSel(+active.dataset.g,+active.dataset.row,+active.dataset.r);
   if(!clip.includes('\t')&&!clip.replace(/\r?\n$/,'').includes('\n')){
     if(!inSel)return; // a single value into one cell: the browser's own paste
     // a single value into a selected block fills every cell (as in a spreadsheet)
@@ -1797,7 +1876,7 @@ document.addEventListener('paste', e=>{
       if(!G.groups[tG].data[row])G.groups[tG].data[row]=Array(G.nReps).fill('');
       G.groups[tG].data[row][tR]=isNaN(v)?'':v;
     }
-    renderGrid();
+    renderGrid();if(viaProxy)_armGridClipboard();
     return;
   }
   e.preventDefault();pushUndo();
@@ -1826,13 +1905,15 @@ document.addEventListener('paste', e=>{
   renderGrid();
   if(rows.length>50)showDataNote(`Pasted ${rows.length.toLocaleString()} rows × ${dataCols} columns${intoNames?' (first column used as row names)':''}`);
   onTypeChange();onPlotTypeChange();
+  if(viaProxy)_armGridClipboard();
 });
 
 
 // ── Grid selection / copy / cut ──────────────────────────────────────
 let _gridDragging=false;
+let _gridGesture=false;
 function gridSelStart(e,g,row,r){
-  if(e.button===0)_gridDragging=true;
+  if(e.button===0){_gridDragging=true;_gridGesture=true;}
   if(!e.shiftKey){
     gridSel={active:true,startG:g,startRow:row,startR:r,endG:g,endRow:row,endR:r};
   } else {
@@ -1858,31 +1939,34 @@ document.addEventListener('mousemove',e=>{
   gridSel.active=true;gridSel.endG=g;gridSel.endRow=row;gridSel.endR=r;
   updateSelHighlight();
 });
-document.addEventListener('mouseup',()=>{_gridDragging=false;if(gridSel.active)gridSel.active=false});
+document.addEventListener('mouseup',()=>{_gridDragging=false;if(gridSel.active)gridSel.active=false;
+  if(_gridGesture){_gridGesture=false;setTimeout(_armGridClipboard,0);}}); // after the browser has focused the clicked cell
 function updateSelHighlight(){
   document.querySelectorAll('#dtbl input[data-g]').forEach(el=>{
     const g=parseInt(el.dataset.g),row=parseInt(el.dataset.row),r=parseInt(el.dataset.r);
     el.classList.toggle('sel-cell',isCellInSel(g,row,r));
   });
 }
+// Bounds of the selection: rows, and columns as absolute indices (g*nReps+r). Flatten each corner first:
+// taking min/max of group and replicate separately widens a selection that crosses a group boundary.
+function _selBounds(){
+  const a=gridSel.startG*G.nReps+gridSel.startR,b=gridSel.endG*G.nReps+gridSel.endR;
+  return {minRow:Math.min(gridSel.startRow,gridSel.endRow),maxRow:Math.max(gridSel.startRow,gridSel.endRow),minAbs:Math.min(a,b),maxAbs:Math.max(a,b)};
+}
+// Forget the cell selection and the last clicked grid element (another table is shown, or the table was replaced)
+function _resetGridSel(){gridSel={active:false,startG:-1,startRow:-1,startR:-1,endG:-1,endRow:-1,endR:-1};_gridLastEl=null;
+  const ta=document.getElementById('grid-clip');if(ta){ta.value='';if(document.activeElement===ta)ta.blur();}}
 function isCellInSel(g,row,r){
   if(gridSel.startG<0)return false;
-  const minG=Math.min(gridSel.startG,gridSel.endG),maxG=Math.max(gridSel.startG,gridSel.endG);
-  const minRow=Math.min(gridSel.startRow,gridSel.endRow),maxRow=Math.max(gridSel.startRow,gridSel.endRow);
-  const minR=Math.min(gridSel.startR,gridSel.endR),maxR=Math.max(gridSel.startR,gridSel.endR);
+  const {minRow,maxRow,minAbs,maxAbs}=_selBounds();
   if(row<minRow||row>maxRow)return false;
-  // Check column range (absolute column index)
   const absCol=g*G.nReps+r;
-  const absMin=minG*G.nReps+minR,absMax=maxG*G.nReps+maxR;
-  return absCol>=absMin&&absCol<=absMax;
+  return absCol>=minAbs&&absCol<=maxAbs;
 }
 function getSelCells(){
   // Returns 2D array [row][colOffset] of values in selection
   if(gridSel.startG<0)return null;
-  const minG=Math.min(gridSel.startG,gridSel.endG),maxG=Math.max(gridSel.startG,gridSel.endG);
-  const minRow=Math.min(gridSel.startRow,gridSel.endRow),maxRow=Math.max(gridSel.startRow,gridSel.endRow);
-  const minR=Math.min(gridSel.startR,gridSel.endR),maxR=Math.max(gridSel.startR,gridSel.endR);
-  const minAbs=minG*G.nReps+minR,maxAbs=maxG*G.nReps+maxR;
+  const {minRow,maxRow,minAbs,maxAbs}=_selBounds();
   const result=[];
   for(let row=minRow;row<=maxRow;row++){
     const rrow=[];
@@ -1906,6 +1990,7 @@ function _selTopLeft(){
 }
 // Should copy/cut take TP's cell selection (true) or leave the browser to copy text inside one cell (false)?
 function _gridSelOwnsClipboard(el){
+  if(_isGridProxy(el))return gridSel.startG>=0;
   if(!el||!el.closest||!el.closest('#dtbl')||el.dataset.g===undefined||gridSel.startG<0)return false;
   if(!isCellInSel(+el.dataset.g,+el.dataset.row,+el.dataset.r))return false; // moved away with the keyboard
   if(_selIsMulti())return true;
@@ -1919,16 +2004,41 @@ function _gridClipboard(e,cut){
   const cells=getSelCells();if(!cells)return;
   e.clipboardData.setData('text/plain',cells.map(row=>row.join('\t')).join('\n'));
   e.preventDefault();
-  if(cut){const tl=_selTopLeft();clearSelCells();focusCell(tl.g,tl.row,tl.r);}
+  if(cut){const tl=_selTopLeft(),multi=_selIsMulti();clearSelCells();if(multi)_armGridClipboard();else focusCell(tl.g,tl.row,tl.r);}
 }
 document.addEventListener('copy',e=>_gridClipboard(e,false));
 document.addEventListener('cut',e=>_gridClipboard(e,true));
+// Safari (Mac and iPad) fires copy/cut only when some text is selected, and after a drag the caret sits in one cell
+// with nothing selected, so Cmd+C did nothing there. After a selection of several cells, focus moves to a hidden text
+// box that holds the block as tab-separated text, all selected: every browser then copies, cuts and pastes through it
+// (the copy/cut/paste listeners treat it as the selection). Typing, arrows, Enter or Esc return to the cells.
+function _gridProxy(){let ta=document.getElementById('grid-clip');
+  if(!ta){ta=document.createElement('textarea');ta.id='grid-clip';ta.setAttribute('aria-label','Selected cells (copy, cut, paste or delete)');
+    ta.setAttribute('inputmode','none');ta.tabIndex=-1;ta.spellcheck=false;ta.style.cssText='position:fixed;left:-9999px;top:0;width:2px;height:2px;opacity:0';
+    document.body.appendChild(ta);}
+  return ta;}
+const _isGridProxy=el=>!!el&&el.id==='grid-clip';
+function _armGridClipboard(){
+  if(!_selIsMulti())return;const cells=getSelCells();if(!cells)return;
+  const ta=_gridProxy();ta.value=cells.map(r=>r.join('\t')).join('\n');ta.focus({preventScroll:true});ta.select();
+}
+function _collapseSel(g,row,r){gridSel={active:false,startG:g,startRow:row,startR:r,endG:g,endRow:row,endR:r};updateSelHighlight();}
+// Shift+arrow: grow or shrink the block from its fixed corner, one cell at a time
+function _extendSel(key,fromEl){
+  if(gridSel.startG<0||(fromEl&&fromEl.dataset.g!==undefined&&!isCellInSel(+fromEl.dataset.g,+fromEl.dataset.row,+fromEl.dataset.r))){
+    if(!fromEl||fromEl.dataset.g===undefined)return false;
+    _collapseSel(+fromEl.dataset.g,+fromEl.dataset.row,+fromEl.dataset.r);}
+  const nCol=G.groups.length*G.nReps;let abs=gridSel.endG*G.nReps+gridSel.endR,row=gridSel.endRow;
+  if(key==='ArrowUp')row=Math.max(0,row-1);else if(key==='ArrowDown')row=Math.min(G.nRows-1,row+1);
+  else if(key==='ArrowLeft')abs=Math.max(0,abs-1);else if(key==='ArrowRight')abs=Math.min(nCol-1,abs+1);
+  gridSel.endG=Math.floor(abs/G.nReps);gridSel.endR=abs%G.nReps;gridSel.endRow=row;
+  updateSelHighlight();
+  if(_selIsMulti())_armGridClipboard();else focusCell(gridSel.startG,gridSel.startRow,gridSel.startR);
+  return true;
+}
 function clearSelCells(){pushUndo();
   if(gridSel.startG<0)return;
-  const minG=Math.min(gridSel.startG,gridSel.endG),maxG=Math.max(gridSel.startG,gridSel.endG);
-  const minRow=Math.min(gridSel.startRow,gridSel.endRow),maxRow=Math.max(gridSel.startRow,gridSel.endRow);
-  const minR=Math.min(gridSel.startR,gridSel.endR),maxR=Math.max(gridSel.startR,gridSel.endR);
-  const minAbs=minG*G.nReps+minR,maxAbs=maxG*G.nReps+maxR;
+  const {minRow,maxRow,minAbs,maxAbs}=_selBounds();
   for(let row=minRow;row<=maxRow;row++){
     for(let abs=minAbs;abs<=maxAbs;abs++){
       const tG=Math.floor(abs/G.nReps),tR=abs%G.nReps;
@@ -1945,6 +2055,25 @@ document.addEventListener('keydown',e=>{
   // Undo / Redo
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!e.shiftKey){undoAction();e.preventDefault();}
   if((e.ctrlKey||e.metaKey)&&(e.key.toLowerCase()==='y'||(e.key.toLowerCase()==='z'&&e.shiftKey))){redoAction();e.preventDefault();}
+  const ARROWS=['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'];
+  if(_isGridProxy(active)&&!e.ctrlKey&&!e.metaKey&&!e.altKey){ // a block of cells is selected
+    if(!_selIsMulti()){if(e.key.length===1||e.key==='Delete'||e.key==='Backspace')e.preventDefault();return;} // nothing to act on
+    const tl=_selTopLeft();
+    if(e.key==='Delete'||e.key==='Backspace'){clearSelCells();_armGridClipboard();e.preventDefault();return;}
+    if(ARROWS.includes(e.key)){e.preventDefault();if(e.shiftKey){_extendSel(e.key,null);return;}
+      const g=gridSel.endG,row=gridSel.endRow,r=gridSel.endR;_collapseSel(g,row,r);focusCell(g,row,r);return;}
+    if(e.key==='Escape'||e.key==='Enter'||e.key==='Tab'){e.preventDefault();_collapseSel(tl.g,tl.row,tl.r);focusCell(tl.g,tl.row,tl.r);return;}
+    if(e.key.length===1){e.preventDefault();_collapseSel(tl.g,tl.row,tl.r);focusCell(tl.g,tl.row,tl.r); // typing starts editing the first cell
+      const el=document.activeElement;if(el&&el.dataset.g!==undefined){el.value=e.key;try{el.setSelectionRange(1,1);}catch(err){}onCell(el,+el.dataset.g,+el.dataset.row,+el.dataset.r);}return;}
+    return;
+  }
+  // Shift+arrow in a cell selects cells (left/right only once the caret is at the edge of the text)
+  if(inGrid&&e.shiftKey&&!e.ctrlKey&&!e.metaKey&&ARROWS.includes(e.key)&&active.dataset.g!==undefined){
+    const atStart=active.selectionStart===0&&active.selectionEnd===0,atEnd=active.selectionStart===active.value.length;
+    const all=active.selectionStart===0&&active.selectionEnd===active.value.length&&active.value.length>0;
+    if(e.key==='ArrowUp'||e.key==='ArrowDown'||all||(e.key==='ArrowLeft'&&atStart)||(e.key==='ArrowRight'&&atEnd)){
+      e.preventDefault();_extendSel(e.key,active);return;}
+  }
   // Delete/Backspace: clear selected range (if multi-cell selection active)
   if(inGrid&&(e.key==='Delete'||e.key==='Backspace')){
     if(gridSel.startG>=0&&(gridSel.startG!==gridSel.endG||gridSel.startRow!==gridSel.endRow||gridSel.startR!==gridSel.endR)){
@@ -2706,54 +2835,39 @@ function closeStatTab(id){
 // ═══════════════════════════════════════════════════════════
 // RESIZABLE PANES
 // ═══════════════════════════════════════════════════════════
+// Pane dividers. Pointer capture keeps every move and the release with the divider, even when the button is let go
+// outside the window or the Confluence frame; a move with no button pressed, a cancelled pointer or leaving the window
+// also ends the drag, so a divider can never stay stuck to the cursor.
+function _dragDivider(e,handle,onMove){
+  if(e.button!==undefined&&e.button!==0)return;
+  e.preventDefault();
+  const id=e.pointerId;
+  try{if(id!==undefined)handle.setPointerCapture(id);}catch(err){}
+  handle.classList.add('dragging');document.body.classList.add('dragging-divider');
+  const move=ev=>{if(ev.pointerId!==undefined&&id!==undefined&&ev.pointerId!==id)return;if(ev.buttons===0){end();return;}onMove(ev);};
+  const end=()=>{handle.classList.remove('dragging');document.body.classList.remove('dragging-divider');
+    try{if(id!==undefined&&handle.hasPointerCapture&&handle.hasPointerCapture(id))handle.releasePointerCapture(id);}catch(err){}
+    ['pointermove','mousemove'].forEach(t=>document.removeEventListener(t,move,true));
+    ['pointerup','pointercancel','mouseup'].forEach(t=>document.removeEventListener(t,end,true));
+    handle.removeEventListener('lostpointercapture',end);window.removeEventListener('blur',end);
+    _dragDivider.active=null;};
+  if(_dragDivider.active)_dragDivider.active(); // never two drags at once
+  _dragDivider.active=end;
+  document.addEventListener(id!==undefined?'pointermove':'mousemove',move,true);
+  ['pointerup','pointercancel','mouseup'].forEach(t=>document.addEventListener(t,end,true));
+  handle.addEventListener('lostpointercapture',end);window.addEventListener('blur',end);
+}
 function startVSplit(e){
-  e.preventDefault();
-  const handle=document.getElementById('vs');
-  const main=document.getElementById('main');
-  const lp=document.getElementById('lpanel');
-  handle.classList.add('dragging');
-  const onMove=ev=>{
-    const rect=main.getBoundingClientRect();
-    const w=Math.max(200,Math.min(rect.width*0.75,ev.clientX-rect.left));
-    lp.style.width=w+'px';
-  };
-  const onUp=()=>{handle.classList.remove('dragging');document.removeEventListener('mousemove',onMove);document.removeEventListener('mouseup',onUp)};
-  document.addEventListener('mousemove',onMove);
-  document.addEventListener('mouseup',onUp);
+  const main=document.getElementById('main'),lp=document.getElementById('lpanel');
+  _dragDivider(e,document.getElementById('vs'),ev=>{const rect=main.getBoundingClientRect();lp.style.width=Math.max(200,Math.min(rect.width*0.75,ev.clientX-rect.left))+'px';});
 }
-
 function startLHSplit(e){
-  e.preventDefault();
-  const handle=document.getElementById('ls');
-  const lp=document.getElementById('lpanel');
-  const dp=document.getElementById('data-pane');
-  handle.classList.add('dragging');
-  const onMove=ev=>{
-    const rect=lp.getBoundingClientRect();
-    const h=Math.max(80,Math.min(rect.height-80,ev.clientY-rect.top));
-    dp.style.flex='none';dp.style.height=h+'px';
-  };
-  const onUp=()=>{handle.classList.remove('dragging');document.removeEventListener('mousemove',onMove);document.removeEventListener('mouseup',onUp)};
-  document.addEventListener('mousemove',onMove);
-  document.addEventListener('mouseup',onUp);
+  const lp=document.getElementById('lpanel'),dp=document.getElementById('data-pane');
+  _dragDivider(e,document.getElementById('ls'),ev=>{const rect=lp.getBoundingClientRect();dp.style.flex='none';dp.style.height=Math.max(80,Math.min(rect.height-80,ev.clientY-rect.top))+'px';});
 }
-
 function startHSplit(e){
-  e.preventDefault();
-  const handle=document.getElementById('hs');
-  const rp=document.getElementById('rpanel');
-  const pp=document.getElementById('plot-pane');
-  const sp=document.getElementById('stats-pane');
-  handle.classList.add('dragging');
-  const onMove=ev=>{
-    const rect=rp.getBoundingClientRect();
-    const h=Math.max(80,Math.min(rect.height-80,ev.clientY-rect.top));
-    pp.style.flex='none';pp.style.height=h+'px';
-    sp.style.flex='1';sp.style.height='auto';
-  };
-  const onUp=()=>{handle.classList.remove('dragging');document.removeEventListener('mousemove',onMove);document.removeEventListener('mouseup',onUp)};
-  document.addEventListener('mousemove',onMove);
-  document.addEventListener('mouseup',onUp);
+  const rp=document.getElementById('rpanel'),pp=document.getElementById('plot-pane'),sp=document.getElementById('stats-pane');
+  _dragDivider(e,document.getElementById('hs'),ev=>{const rect=rp.getBoundingClientRect();pp.style.flex='none';pp.style.height=Math.max(80,Math.min(rect.height-80,ev.clientY-rect.top))+'px';sp.style.flex='1';sp.style.height='auto';});
 }
 
 // ═══════════════════════════════════════════════════════════
@@ -3160,7 +3274,7 @@ function downloadTabPDF(pageId){
   w.document.close();
 }
 
-const APP_VERSION='0.21.0';
+const APP_VERSION='0.22.3';
 // Set the title again from script (as Thistle Flow does): Orion 1.1 (WebKit) showed the favicon only on pages whose title
 // changed after loading; the static <title> alone gave the generic github.io icon (v0.17.1, checked with test pages).
 document.title=`Thistle Plot v${APP_VERSION} (Beta)`;
@@ -4910,7 +5024,7 @@ function saveProject(){
   const snap={
     app:'Thistle Plot',format:2,version:2,appVersion:APP_VERSION, // version = format, kept for older TP builds
     G:{nReps:G.nReps,nRows:G.nRows,rowNames:[...G.rowNames],
-       groups:G.groups.map(g=>({name:g.name,reps:[...g.reps],data:g.data.map(r=>[...r])}))},
+       groups:G.groups.map(g=>({name:g.name,reps:[...g.reps],data:g.data.map(r=>[...r]),...(g.w>0?{w:g.w}:{})})),...(G.rowNameW>0?{rowNameW:G.rowNameW}:{})},
     statTabs:curST.map(t=>({id:t.id,title:t.title,html:t.html})),
     plotTabs:curPT.map(t=>{
       const c=document.getElementById('c_'+t.id)||document.querySelector('#'+t.id+' canvas');
@@ -4974,8 +5088,10 @@ function loadProject(event){
         groups:snap.G.groups.map(g=>({
           name:String(g.name??''),
           reps:Array.isArray(g.reps)?[...g.reps]:[],
-          data:Array.isArray(g.data)?g.data.map(r=>Array.isArray(r)?[...r]:[]):[]
-        }))
+          data:Array.isArray(g.data)?g.data.map(r=>Array.isArray(r)?[...r]:[]):[],
+          ...(Number.isFinite(g.w)&&g.w>=COLW_MIN&&g.w<=COLW_MAX?{w:Math.round(g.w)}:{})
+        })),
+        ...(Number.isFinite(snap.G.rowNameW)&&snap.G.rowNameW>=COLW_MIN&&snap.G.rowNameW<=COLW_MAX?{rowNameW:Math.round(snap.G.rowNameW)}:{})
       };
       const nextST=(Array.isArray(snap.statTabs)?snap.statTabs:[]).map(t=>({
         title:String((t&&t.title)||'Result'),
@@ -4999,7 +5115,7 @@ function loadProject(event){
         activeDS=datasets.length-1;
       }
       activePT=-1;activeST=-1;
-      G.nReps=nextG.nReps;G.nRows=nextG.nRows;G.rowNames=nextG.rowNames;G.groups=nextG.groups;
+      _resetGridSel();G.nReps=nextG.nReps;G.nRows=nextG.nRows;G.rowNames=nextG.rowNames;G.groups=nextG.groups;
       datasets[activeDS].G=JSON.parse(JSON.stringify(G));
       document.getElementById('n-reps').value=G.nReps;
       document.getElementById('n-grps').value=G.groups.length;
@@ -5167,6 +5283,7 @@ const EXAMPLES={"groups": {"nReps": 3, "nRows": 6, "rowNames": ["Sample 1", "Sam
 const EXAMPLE_FOR_PLOT={bar_sd:'groups',stacked:'quadrants',paired:'paired',boxplot:'groups',violin:'groups',scatter:'xy',line:'timecourse',heatmap:'genes',volcano:'volcano',pca:'genes',km:'km',dose:'dose',qq:'normality',histogram:'normality',mtc:'mtc',ecdf:'normality'};
 const EXAMPLE_FOR_TEST={desc:'groups',norm:'normality',ttest_ind:'groups',ttest_rel:'paired',anova:'anova',anova2:'anova2',mw:'groups',wilcoxon:'paired',kruskal:'groups',rankprod:'screen',pearson:'xy',spearman:'xy',regress:'xy',pca:'genes',heatmap:'genes',fisher:'fisher',chisq:'chisq',mtc:'mtc',km:'km',dose:'dose',volcano:'volcano',ks:'normality'};
 function applyG(newG){
+  _resetGridSel();
   pushUndo();
   G=JSON.parse(JSON.stringify(newG));delete G.note;
   document.getElementById('n-reps').value=G.nReps;
@@ -5229,7 +5346,7 @@ function importRows(rows,sourceName,{sampleColumn=false}={}){
   const nCol=Math.max(headers.length,...dataRows.map(r=>r.length))-startCol;
   const colNames=Array.from({length:nCol},(_,c)=>headers[c+startCol]||`Group${c+1}`);
   const num=v=>{const x=cellNum(v);return isFinite(x)?x:'';}; // blank or non-numeric stays blank
-  G.nReps=1;G.nRows=dataRows.length;
+  _resetGridSel();G.nReps=1;G.nRows=dataRows.length;
   document.getElementById('n-reps').value=1;
   G.rowNames=dataRows.map((r,i)=>firstColIsName&&r[0]!=null&&r[0]!==''?String(r[0]):`Row ${i+1}`);
   G.groups=colNames.map((name,c)=>({name,reps:['Rep1'],data:dataRows.map(r=>[num(r[c+startCol])])}));
@@ -5342,7 +5459,7 @@ window.addEventListener('load',checkLibs);
   <div id="help-body">
    <div class="hpane active" id="hq"><!--HELP:hq--><h2>About TP</h2>
 <p>Thistle Plot (TP) is a free, single-file web app for bench statistics and publication-ready figures. It runs entirely in your web browser (no installation, no server) and never uploads your data anywhere. Source code: <a href="https://github.com/actinomycetes/thistle-plot">https://github.com/actinomycetes/thistle-plot</a> (MIT licence).</p>
-<p>TP is a <strong>beta (v0.21.0)</strong>. Its calculations are cross-checked against SciPy and statsmodels (see <em>Checking the calculations</em> in the Full Manual). This is not a formal validation, so important results should still be spot-checked against an established package before you rely on them in a publication.</p>
+<p>TP is a <strong>beta (v0.22.3)</strong>. Its calculations are cross-checked against SciPy and statsmodels (see <em>Checking the calculations</em> in the Full Manual). This is not a formal validation, so important results should still be spot-checked against an established package before you rely on them in a publication.</p>
 <p><strong>Opening TP:</strong> use the hosted copy at <a href="https://actinomycetes.github.io/thistle-plot/">https://actinomycetes.github.io/thistle-plot/</a>, double-click a downloaded <code>index.html</code> to open it in Chrome, Edge, Firefox or Safari (Mac or iPad), or open the lab's hosted copy (for example the one embedded on the Confluence wiki). TP needs an internet connection the first time it loads because it fetches three helper libraries (Chart.js, jStat, PapaParse) from cdnjs.cloudflare.com.</p>
 <h2>Quick Manual</h2>
 <p>From raw numbers to a journal-style figure in ten steps, about five minutes.</p>
@@ -5443,10 +5560,11 @@ window.addEventListener('load',checkLibs);
 <h3>3. Entering and editing data</h3>
 <ul>
 <li><strong>Type</strong> into any cell. Arrow keys move between cells.</li>
-<li><strong>Select</strong> a block of cells by dragging across them with the mouse, or click one cell and Shift+click another.</li>
-<li><strong>Copy / cut</strong> the selection with Ctrl/Cmd+C or X (or the right-click menu); it pastes into a spreadsheet as a table. Cut is undoable with Ctrl/Cmd+Z. <strong>Delete</strong> or Backspace clears selected cells.</li>
+<li><strong>Select</strong> a block of cells by dragging across them with the mouse, by clicking one cell and Shift+clicking another, or with Shift+arrow keys. With a block selected, the arrow keys move back to a single cell and typing starts editing the top-left cell.</li>
+<li><strong>Copy / cut</strong> the selection with Ctrl/Cmd+C or X (also in Safari on Mac and iPad); it pastes into a spreadsheet as a table. Cut is undoable with Ctrl/Cmd+Z. <strong>Delete</strong> or Backspace clears selected cells.</li>
 <li><strong>Paste</strong> a block from a spreadsheet or TP with Ctrl/Cmd+V; it fills from the selected cell (the top-left cell of a selected block), and the table grows to fit. Pasting a single value into a selected block fills every cell with it.</li>
-<li><strong>Resize</strong> with Reps/group and Groups, or with +Grp, −Grp, +Row, −Row.</li>
+<li><strong>Add or remove</strong> groups and rows with Reps/group and Groups, or with +Grp, −Grp, +Row, −Row. −Grp and −Row remove the group(s) or row(s) you selected or last clicked in (a cell, a group name or a row name), not only the last one; with nothing selected they remove the last one. Undo brings them back.</li>
+<li><strong>Column width:</strong> drag the right edge of a group name (or of the Row header) to make the columns wider or narrower; double-click the edge to fit the longest text. Widths are saved in the project file.</li>
 <li><strong>Rename</strong> a group, row or dataset by double-clicking its name; Enter confirms, Esc cancels.</li>
 <li><strong>Undo / Redo</strong> with the ↩/↪ buttons or Ctrl/Cmd+Z and Ctrl/Cmd+Y (or Shift+Ctrl/Cmd+Z).</li>
 <li><strong>Import CSV</strong> with ⬆ Open CSV…. A first row of text becomes group names; a first column of text (such as <code>001_control.fcs</code>), or a first column headed Sample, Name or ID (such as <code>003</code>), becomes row names. Each column becomes a group with one replicate.</li>
@@ -5883,7 +6001,7 @@ window.addEventListener('load',checkLibs);
 </tr>
 </tbody>
 </table>
-<p>Known limitations of v0.21.0 (beta):</p>
+<p>Known limitations of v0.22.3 (beta):</p>
 <ul>
 <li>Two-Way ANOVA supports balanced designs only (equal n in every cell). Its Tukey post-hoc corrects within each level of the other factor, not across all simple effects (the result says which).</li>
 <li>Exponential and power regression are fitted as straight lines on the log scale (not by non-linear least squares).</li>
@@ -5923,6 +6041,26 @@ window.addEventListener('load',checkLibs);
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>0.22.3 (10 Dec 2026)</td>
+<td>Thistle Plot</td>
+<td>Data table fix: after Undo or Redo the selected block stays selected when the table keeps its shape, so copy, Delete, Undo, paste puts the values back in the same cells (it pasted into the first group's cells in v0.22.2); a paste or key press with no block selected is ignored instead of landing in the top-left cell</td>
+</tr>
+<tr>
+<td>0.22.2 (10 Dec 2026)</td>
+<td>Thistle Plot</td>
+<td>Data table fix: changing Reps/group or Groups, or using Undo/Redo, now clears the cell selection, so −Grp and −Row no longer remove a neighbouring group (for example Treatment A instead of Control) chosen by a selection made before the table changed shape</td>
+</tr>
+<tr>
+<td>0.22.1 (10 Dec 2026)</td>
+<td>Thistle Plot</td>
+<td>Data table fixes: a selection made with Shift+arrows (or a drag) across the boundary between two groups no longer takes in extra columns, so Delete, copy and paste touch only the highlighted cells; a selection in one dataset no longer decides which row or group −Row / −Grp remove after you switch to another dataset</td>
+</tr>
+<tr>
+<td>0.22.0 (10 Dec 2026)</td>
+<td>Thistle Plot</td>
+<td>Data table: copying and pasting a block of cells works again (also in Safari); Shift+arrow keys select cells; the pane dividers no longer stay stuck to the pointer after a resize; drag the edge of a group or Row header to resize columns (double-click to fit); −Grp and −Row remove the selected or clicked group/row instead of always the last one</td>
+</tr>
 <tr>
 <td>0.21.0 (27 Nov 2026)</td>
 <td>Thistle Plot</td>

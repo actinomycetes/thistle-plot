@@ -60,6 +60,17 @@ tested on iPad and decides to leave beta; after that, MAJOR only for changes tha
 - **State:** `G = {nReps, groups:[{name, reps, data[row][rep]}], rowNames, nRows}` is the active data table; `datasets[]` holds
   several tables (`activeDS`, `addDataset`, `applyG`, `clearData`, `loadExample`, `loadExampleFor('stat'|'plot')`).
   Large tables use a virtualised grid (`VIRT_MIN=300`); paste grows the table.
+  Data grid (v0.22.0, `tests/grid.test.js`): a multi-cell selection is mirrored as TSV into the hidden, fully selected
+  textarea `#grid-clip` (`_armGridClipboard`), because Safari fires copy/cut only when text is selected; it also takes
+  Delete, arrows, Shift+arrows (`_extendSel`) and typing. Pane dividers and column grips use `_dragDivider` (pointer
+  capture; ends on `buttons===0`, pointerup/cancel, lostpointercapture, blur) so they never stay stuck to the cursor.
+  Column widths are CSS variables `--cw{g}` / `--rnw` on `#dtbl` (`startColResize`, `autoFitCol`; saved as group `w` and
+  `rowNameW`). −Grp/−Row delete what `_gridTarget` returns (selection, else last clicked cell/header, else the last one).
+  Selection bounds come only from `_selBounds()` (each corner flattened to g*nReps+r BEFORE min/max; v0.22.1), and
+  `_resetGridSel()` runs whenever another table is shown, G is replaced or its shape changes (`restoreDataset`, `applyG`,
+  imports, `onRepsChange`, shrinking `onGrpsChange`, `initData`; v0.22.2) and blurs the proxy. Undo/redo keep the
+  selection when `_gridShape()` is unchanged and re-arm the proxy (v0.22.3). The proxy has `tabIndex=-1`, counts as the
+  last used grid element only while a block is selected, and ignores paste, Delete and typing without one.
 - **Menus:** `ANALYSIS_TYPES` (statistical tests, `#asel`) and `PLOT_TYPES` (`#psel`); option panels are built by
   `renderAnalysisOpts` / `renderPlotOpts`; test descriptions in `HINTS`, option explanations in `OPT_HINTS` (referenced by `data-hint`); example datasets in
   `EXAMPLE_FOR_TEST`, `EXAMPLE_FOR_PLOT`, `EXAMPLE_GEN` (seeded with `_mulberry32`).
