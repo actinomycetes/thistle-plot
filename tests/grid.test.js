@@ -131,8 +131,11 @@ test('Shift+arrows across a group boundary select only the cells between the two
 test('a selection in one dataset does not choose the row or group that −Row / −Grp delete in another', async () => {
   await reset();
   await p.evaluate(() => { while (datasets.length > 1) removeDataset(datasets.length - 1); });
+  // dataset B holds data before anything is selected, so the switch itself (not loading data) must forget A's selection
+  await p.evaluate(() => { addDataset(); loadExample(); switchDataset(0); });
   await cell(0, 0, 0).click(); await p.keyboard.press('Shift+ArrowDown'); // rows 1–2 selected in dataset A
-  await p.evaluate(() => { addDataset(); loadExample(); });
+  assert.ok(await p.evaluate(() => _selIsMulti()), 'a block is selected in dataset A');
+  await p.locator('#data-strip .ds-tab').nth(1).click(); // switch to B with a real click on its tab
   const b = await p.evaluate(() => ({ rows: G.nRows, groups: G.groups.length, first: G.rowNames[0], g0: G.groups[0].name, last: G.rowNames[G.nRows - 1], gl: G.groups[G.groups.length - 1].name }));
   await p.evaluate(() => { gDelRow(); gDelGroup(); });
   const a = await p.evaluate(() => ({ rows: G.rowNames.slice(), groups: G.groups.map(g => g.name), ds: activeDS }));
