@@ -31,10 +31,11 @@ Most tests pool all values in a group's columns. Some tests read columns positio
 ### 3. Entering and editing data
 
 - **Type** into any cell. Arrow keys move between cells.
-- **Select** a block of cells by dragging across them with the mouse, or click one cell and Shift+click another.
-- **Copy / cut** the selection with Ctrl/Cmd+C or X (or the right-click menu); it pastes into a spreadsheet as a table. Cut is undoable with Ctrl/Cmd+Z. **Delete** or Backspace clears selected cells.
+- **Select** a block of cells by dragging across them with the mouse, by clicking one cell and Shift+clicking another, or with Shift+arrow keys. With a block selected, the arrow keys move back to a single cell and typing starts editing the top-left cell.
+- **Copy / cut** the selection with Ctrl/Cmd+C or X (also in Safari on Mac and iPad); it pastes into a spreadsheet as a table. Cut is undoable with Ctrl/Cmd+Z. **Delete** or Backspace clears selected cells.
 - **Paste** a block from a spreadsheet or TP with Ctrl/Cmd+V; it fills from the selected cell (the top-left cell of a selected block), and the table grows to fit. Pasting a single value into a selected block fills every cell with it.
-- **Resize** with Reps/group and Groups, or with +Grp, −Grp, +Row, −Row.
+- **Add or remove** groups and rows with Reps/group and Groups, or with +Grp, −Grp, +Row, −Row. −Grp and −Row remove the group(s) or row(s) you selected or last clicked in (a cell, a group name or a row name), not only the last one; with nothing selected they remove the last one. Undo brings them back.
+- **Column width:** drag the right edge of a group name (or of the Row header) to make the columns wider or narrower; double-click the edge to fit the longest text. Widths are saved in the project file.
 - **Rename** a group, row or dataset by double-clicking its name; Enter confirms, Esc cancels.
 - **Undo / Redo** with the ↩/↪ buttons or Ctrl/Cmd+Z and Ctrl/Cmd+Y (or Shift+Ctrl/Cmd+Z).
 - **Import CSV** with ⬆ Open CSV…. A first row of text becomes group names; a first column of text (such as `001_control.fcs`), or a first column headed Sample, Name or ID (such as `003`), becomes row names. Each column becomes a group with one replicate.
@@ -207,7 +208,7 @@ The Widget Connector macro cannot embed TP.
 | No significance brackets | Run a pairwise test first with Auto-plot ticked, or 🔗 from its result; only corrected p < 0.05 gets a bracket. |
 | Test gives an error or NaN | Check the column layout in section 2 and that cells hold numbers, not text. Click 📋 Example beside the test to see the expected layout. |
 
-Known limitations of v0.21.0 (beta):
+Known limitations of v0.22.0 (beta):
 
 - Two-Way ANOVA supports balanced designs only (equal n in every cell). Its Tukey post-hoc corrects within each level of the other factor, not across all simple effects (the result says which).
 - Exponential and power regression are fitted as straight lines on the log scale (not by non-linear least squares).
