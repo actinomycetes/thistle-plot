@@ -35,6 +35,8 @@ npm test              # full suite (~2 min): smoke, stats, links, large data, ex
 npm run test:quick    # smoke + links only
 python3 tools/build_help.py          # rebuild the in-app Help from docs/*.md
 python3 tools/build_help.py --check  # CI check that Help is up to date
+node tools/check_versions.mjs        # all version mentions agree (also in tests/release.test.js)
+bash tools/preflight.sh [--full]     # hand-off preflight: toolchain, versions, Help, quick tests (see HANDOFF.md)
 npm run validate      # cross-check the statistics against SciPy/statsmodels (tools/validate)
 ```
 Open `index.html` directly in a browser to try it. Tests load the CDN libraries from `node_modules`, so they run offline.

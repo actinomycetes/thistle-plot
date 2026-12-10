@@ -19,3 +19,8 @@ test('release notes come from the help_hist.md row of the current version', () =
   assert.match(wf, /workflows: \[CI\]/, 'runs after CI');
   assert.match(wf, /APP_VERSION/);
 });
+
+test('every version mention agrees with APP_VERSION (tools/check_versions.mjs)', () => {
+  const out = execFileSync(process.execPath, [path.join(ROOT, 'tools/check_versions.mjs')], { encoding: 'utf8' });
+  assert.match(out, /agree/);
+});

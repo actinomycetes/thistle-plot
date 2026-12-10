@@ -7,7 +7,7 @@ Or download `index.html` and open it in your browser. Press **F1** inside the ap
 **Status:** beta (0.x; current v0.22.3). Runs in current Chrome, Edge, Firefox and Safari (Mac and iPad). Every statistical test is cross-checked against SciPy and statsmodels (see [`tools/validate/`](tools/validate/README.md)). This is not a formal validation: spot-check important results against an established package before publishing.
 
 ## For developers
-See `CLAUDE.md` for architecture, rules and the release checklist.
+AI coding agents and new developers start with `AGENTS.md` and `HANDOFF.md` (state, workflow, recipes, open items); `CLAUDE.md` holds the architecture, rules and release checklist. `bash tools/preflight.sh` checks a fresh setup.
 
 ```bash
 npm install && npx playwright install chromium
