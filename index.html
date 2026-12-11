@@ -1868,8 +1868,10 @@ document.addEventListener('paste', e=>{
   const viaProxy=_isGridProxy(active);
   if(!active||!(viaProxy||active.closest('#dtbl')))return;
   if(viaProxy&&!_selIsMulti()){e.preventDefault();return;} // no block selected: never guess where to paste
-  const clip=e.clipboardData.getData('text');
   const intoNames=active.classList.contains('rn');
+  if(!viaProxy&&!intoNames&&active.dataset.g===undefined)return;
+  // Strip one optional record terminator, while keeping any blank rows within the copied range.
+  const clip=e.clipboardData.getData('text/plain').replace(/\r\n?/g,'\n').replace(/\n$/,'');
   let invalid=0;
   const pasteValue=text=>{
     const s=text.trim();
@@ -1882,7 +1884,7 @@ document.addEventListener('paste', e=>{
   };
   // Pasting into a selected block starts at its top-left cell, wherever the drag began
   const inSel=viaProxy?gridSel.startG>=0:!intoNames&&active.dataset.g!==undefined&&_selIsMulti()&&isCellInSel(+active.dataset.g,+active.dataset.row,+active.dataset.r);
-  if(!clip.includes('\t')&&!clip.replace(/\r?\n$/,'').includes('\n')){
+  if(!/[\t\n]/.test(clip)){
     if(!inSel)return; // a single value into one cell: the browser's own paste
     // a single value into a selected block fills every cell (as in a spreadsheet)
     e.preventDefault();pushUndo();
@@ -1898,12 +1900,11 @@ document.addEventListener('paste', e=>{
     return;
   }
   e.preventDefault();pushUndo();
-  const rows=clip.replace(/\r/g,'').replace(/\n+$/,'').split('\n').map(r=>r.split('\t'));
-  const tl=inSel?_selTopLeft():null;
-  const startRow=tl?tl.row:parseInt(active.dataset.row??0);
-  const startG=intoNames?0:tl?tl.g:parseInt(active.dataset.g??0),startR=intoNames?0:tl?tl.r:parseInt(active.dataset.r??0);
-  if(isNaN(startG)||isNaN(startRow)||isNaN(startR))return;
-  const dataCols=Math.max(...rows.map(r=>r.length))-(intoNames?1:0);
+  const rows=clip.split('\n').map(r=>r.split('\t'));
+  const {row:startRow,g:startG,r:startR}=inSel?_selTopLeft():{
+    row:Number(active.dataset.row),g:intoNames?0:Number(active.dataset.g),r:intoNames?0:Number(active.dataset.r)
+  };
+  const dataCols=rows.reduce((max,row)=>Math.max(max,row.length),0)-(intoNames?1:0);
   // grow rows / groups so the whole block fits (e.g. pasting 20,000 genes)
   const needRows=startRow+rows.length;
   if(needRows>G.nRows){for(let r=G.nRows;r<needRows;r++){G.rowNames.push(`Row ${r+1}`);for(const g of G.groups)g.data.push(Array(G.nReps).fill(''));}G.nRows=needRows;}
@@ -1923,7 +1924,11 @@ document.addEventListener('paste', e=>{
   if(rows.length>50)showDataNote(`Pasted ${rows.length.toLocaleString()} rows × ${dataCols} columns${intoNames?' (first column used as row names)':''}`);
   if(invalid)showDataNote(`${invalid.toLocaleString()} pasted ${invalid===1?'value was':'values were'} left blank. Use plain numbers without units or thousands separators.`);
   onTypeChange();onPlotTypeChange();
-  if(viaProxy)_armGridClipboard();
+  if(inSel)_armGridClipboard();
+  else if(!intoNames){
+    _collapseSel(startG,startRow,startR);
+    focusCell(startG,startRow,startR);
+  }
 });
 
 
@@ -2016,11 +2021,16 @@ function _gridSelOwnsClipboard(el){
 }
 // Copy / cut go through the clipboard events (not navigator.clipboard), so they also work inside
 // the Confluence iFrame and on pages opened from disk, where navigator.clipboard is blocked.
+function _gridSelectionTSV(cells){
+  const text=cells.map(row=>row.join('\t')).join('\n');
+  // A single-column selection can end in a blank row. Mark the end of that record explicitly.
+  return text.endsWith('\n')?text+'\n':text;
+}
 function _gridClipboard(e,cut){
   const el=document.activeElement;
   if(!_gridSelOwnsClipboard(el)||!e.clipboardData)return;
   const cells=getSelCells();if(!cells)return;
-  e.clipboardData.setData('text/plain',cells.map(row=>row.join('\t')).join('\n'));
+  e.clipboardData.setData('text/plain',_gridSelectionTSV(cells));
   e.preventDefault();
   if(cut){const tl=_selTopLeft(),multi=_selIsMulti();clearSelCells();if(multi)_armGridClipboard();else focusCell(tl.g,tl.row,tl.r);}
 }
@@ -2038,7 +2048,7 @@ function _gridProxy(){let ta=document.getElementById('grid-clip');
 const _isGridProxy=el=>!!el&&el.id==='grid-clip';
 function _armGridClipboard(){
   if(!_selIsMulti())return;const cells=getSelCells();if(!cells)return;
-  const ta=_gridProxy();ta.value=cells.map(r=>r.join('\t')).join('\n');ta.focus({preventScroll:true});ta.select();
+  const ta=_gridProxy();ta.value=_gridSelectionTSV(cells);ta.focus({preventScroll:true});ta.select();
 }
 function _collapseSel(g,row,r){gridSel={active:false,startG:g,startRow:row,startR:r,endG:g,endRow:row,endR:r};updateSelHighlight();}
 // Shift+arrow: grow or shrink the block from its fixed corner, one cell at a time
@@ -5585,7 +5595,7 @@ window.addEventListener('load',checkLibs);
 <li><strong>Type</strong> into any cell. Arrow keys move between cells.</li>
 <li><strong>Select</strong> a block of cells by dragging across them with the mouse, by clicking one cell and Shift+clicking another, or with Shift+arrow keys. With a block selected, the arrow keys move back to a single cell and typing starts editing the top-left cell.</li>
 <li><strong>Copy / cut</strong> the selection with Ctrl/Cmd+C or X (also in Safari on Mac and iPad); it pastes into a spreadsheet as a table. Cut is undoable with Ctrl/Cmd+Z. <strong>Delete</strong> or Backspace clears selected cells.</li>
-<li><strong>Paste</strong> a block from a spreadsheet or TP with Ctrl/Cmd+V. It fills from the selected cell (the top-left cell of a selected block), and the table grows to fit. Pasting a single value into a selected block fills every cell with it. Use plain numbers without units or thousands separators. A comma in a number is read as a decimal separator.</li>
+<li><strong>Paste</strong> a block from a spreadsheet or TP with Ctrl/Cmd+V. Click a single destination cell or select any range. The paste starts at the top-left cell and uses the copied block's rows and columns, including blanks. The table adds rows and columns as needed. Pasting a single value into a selected block fills every cell with it. Use plain numbers without units or thousands separators. A comma in a number is read as a decimal separator.</li>
 <li><strong>Add or remove</strong> groups and rows with Reps/group and Groups, or with +Grp, −Grp, +Row, −Row. −Grp and −Row remove the group(s) or row(s) you selected or last clicked in (a cell, a group name or a row name), not only the last one; with nothing selected they remove the last one. Undo brings them back.</li>
 <li><strong>Column width:</strong> drag the right edge of a group name (or of the Row header) to make the columns wider or narrower; double-click the edge to fit the longest text. Widths are saved in the project file.</li>
 <li><strong>Rename</strong> a group, row or dataset by double-clicking its name; Enter confirms, Esc cancels.</li>
@@ -6067,7 +6077,7 @@ window.addEventListener('load',checkLibs);
 <tr>
 <td>0.22.4 (11 Dec 2026)</td>
 <td>Thistle Plot</td>
-<td>Undo and Redo follow the active dataset and can reverse changes to the group and replicate counts. Spreadsheet paste leaves values it cannot read as numbers blank and shows a note. Closing a result or figure keeps the other datasets out of view. Project files restore the saved row-name column width.</td>
+<td>Undo and Redo follow the active dataset and can reverse changes to the group and replicate counts. Paste starts at the top-left cell of any destination selection, keeps blank rows at the end of copied columns and adds rows and columns as needed. Spreadsheet paste leaves values it cannot read as numbers blank and shows a note. Closing a result or figure keeps the other datasets out of view. Project files restore the saved row-name column width.</td>
 </tr>
 <tr>
 <td>0.22.3 (10 Dec 2026)</td>

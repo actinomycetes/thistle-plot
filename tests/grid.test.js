@@ -259,3 +259,63 @@ test('clipboard paste reads complete numbers in blocks and fills', async () => {
   await paste('10 kg', () => drag(cell(0, 0, 0), cell(0, 1, 1)));
   assert.deepStrictEqual(await values(), [['', '', 1.25], ['', '', '']]);
 });
+
+test('the copied block determines the paste size and grows the grid from the destination’s top-left cell', async () => {
+  for (const target of ['single cell', 'smaller selection', 'larger selection']) {
+    await reset();
+    await p.evaluate(() => {
+      G.rowNameW = 36;
+      G.groups.forEach(g => { g.w = 36; });
+      renderGrid();
+      const grid = document.getElementById('tbl-wrap');
+      grid.scrollLeft = 0;
+      grid.scrollTop = 0;
+    });
+    const before = await p.evaluate(() => G);
+    const firstRow = before.nRows - 2;
+    const firstCol = before.groups.length * before.nReps - 2;
+
+    await drag(cell(0, 0, 0), cell(0, 2, 2));
+    await p.keyboard.press(`${MOD}+c`);
+    if (target === 'single cell') {
+      await cell(2, firstRow, 1).click();
+    } else if (target === 'smaller selection') {
+      await cell(2, firstRow + 1, 2).scrollIntoViewIfNeeded();
+      await drag(cell(2, firstRow + 1, 2), cell(2, firstRow, 1));
+    } else {
+      await cell(1, firstRow + 1, 2).scrollIntoViewIfNeeded();
+      await drag(cell(1, firstRow + 1, 2), cell(0, firstRow - 1, 0));
+    }
+    await p.keyboard.press(`${MOD}+v`);
+
+    const row = target === 'larger selection' ? firstRow - 1 : firstRow;
+    const col = target === 'larger selection' ? 0 : firstCol;
+    const nr = before.nReps;
+    const nRows = Math.max(before.nRows, row + 3);
+    const nGroups = Math.max(before.groups.length, Math.ceil((col + 3) / nr));
+    const expected = Array.from({ length: nGroups }, (_, g) =>
+      Array.from({ length: nRows }, (_, r) =>
+        Array.from({ length: nr }, (_, rep) => before.groups[g]?.data[r]?.[rep] ?? '')));
+    before.groups[0].data.slice(0, 3).forEach((source, dr) => source.forEach((value, dc) => {
+      const absolute = col + dc;
+      expected[Math.floor(absolute / nr)][row + dr][absolute % nr] = value;
+    }));
+    assert.deepStrictEqual(await p.evaluate(() => G.groups.map(g => g.data)), expected, target);
+    assert.strictEqual(await p.locator('#n-grps').inputValue(), String(nGroups));
+    await p.keyboard.press(`${MOD}+z`);
+    assert.deepStrictEqual(await p.evaluate(() => G), before, 'undo removes only the paste and its new cells');
+  }
+});
+
+test('a copied column keeps a trailing blank row and can be pasted from one cell', async () => {
+  await reset();
+  await p.evaluate(() => { G.groups[0].data[1][0] = ''; renderGrid(); });
+  await drag(cell(0, 0, 0), cell(0, 1, 0));
+  await p.keyboard.press(`${MOD}+c`);
+  await cell(1, 2, 0).click();
+  await p.keyboard.press(`${MOD}+v`);
+  assert.deepStrictEqual(await p.evaluate(() => G.groups[1].data.slice(2, 4).map(row => row[0])), [2.1, '']);
+  await p.keyboard.press('ArrowRight');
+  await p.keyboard.press(`${MOD}+v`);
+  assert.deepStrictEqual(await p.evaluate(() => G.groups[1].data.slice(2, 4).map(row => row.slice(0, 2))), [[2.1, 2.1], ['', '']]);
+});
