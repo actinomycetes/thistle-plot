@@ -249,3 +249,21 @@ test('multi-dataset saveProject, removeDataset, and loadProject preserve unrelat
   } finally { await a2.close(); }
 });
 
+
+test('the row-name width round-trips and an older project uses the default', async () => {
+  const { page } = app;
+  await page.evaluate(() => { loadExample(); autoFitCol(-1); });
+  const width = () => page.locator('#dtbl').evaluate(el => el.style.getPropertyValue('--rnw'));
+  const expected = await width();
+  assert.match(expected, /^\d+px$/);
+  const [dl] = await Promise.all([page.waitForEvent('download'), page.evaluate(() => saveProject())]);
+  const snap = JSON.parse(require('fs').readFileSync(await dl.path(), 'utf8'));
+  await page.evaluate(() => clearData());
+  assert.strictEqual(await width(), '');
+  assert.match(await load('with-width.tplot', JSON.stringify(snap)), /loaded/);
+  assert.strictEqual(await width(), expected);
+
+  delete snap.G.rowNameW;
+  assert.match(await load('without-width.tplot', JSON.stringify(snap)), /loaded/);
+  assert.strictEqual(await width(), '');
+});

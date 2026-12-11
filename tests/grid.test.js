@@ -184,3 +184,78 @@ test('with no block selected, the hidden copy box ignores paste and Delete', asy
   await p.keyboard.press(`${MOD}+v`); await p.keyboard.press('Delete'); await p.keyboard.type('9'); await p.waitForTimeout(150);
   assert.strictEqual(await p.evaluate(() => JSON.stringify(G.groups.map(g => g.data))), before);
 });
+
+test('undo and redo follow the dataset across switches and index changes', async () => {
+  const fresh = await openApp();
+  const page = fresh.page;
+  try {
+    const input = page.locator('#dtbl input[data-g="0"][data-row="0"][data-r="0"]');
+    const edit = async value => { await input.fill(value); await input.press('Tab'); };
+    const add = () => page.locator('#data-strip .tab-add').click();
+    const switchTo = index => page.locator('#data-strip .ds-tab').nth(index).click();
+
+    await edit('11');
+    await add();
+    await page.keyboard.press(`${MOD}+z`);
+    assert.strictEqual(await input.inputValue(), '');
+    assert.ok(await page.locator('#btn-undo').isDisabled());
+    await edit('22');
+    await page.locator('#btn-undo').click();
+
+    await switchTo(0);
+    assert.ok(await page.locator('#btn-redo').isDisabled());
+    assert.strictEqual(await input.inputValue(), '11');
+    await page.locator('#btn-undo').click();
+    assert.strictEqual(await input.inputValue(), '');
+
+    await switchTo(1);
+    await page.locator('#data-strip .ds-close').first().click();
+    await page.locator('#btn-redo').click();
+    assert.strictEqual(await input.inputValue(), '22');
+  } finally {
+    await fresh.close();
+  }
+});
+
+test('reducing replicates or groups can be undone and redone', async () => {
+  await reset();
+  const snapshot = () => p.evaluate(() => JSON.stringify(G));
+  const before = await snapshot();
+  for (const field of ['#n-reps', '#n-grps']) {
+    const count = p.locator(field);
+    await count.fill('1');
+    await count.press('Tab');
+    const reduced = await snapshot();
+    assert.notStrictEqual(reduced, before);
+    await p.locator('#btn-undo').click();
+    assert.strictEqual(await snapshot(), before);
+    await p.locator('#btn-redo').click();
+    assert.strictEqual(await snapshot(), reduced);
+    await p.locator('#btn-undo').click();
+  }
+});
+
+test('clipboard paste reads complete numbers in blocks and fills', async () => {
+  await reset();
+  const paste = async (text, selectTarget) => {
+    const source = await p.evaluateHandle(() => {
+      const el = document.createElement('textarea');
+      document.body.append(el);
+      return el;
+    });
+    await source.fill(text);
+    await source.selectText();
+    await p.keyboard.press(`${MOD}+c`);
+    await source.evaluate(el => el.remove());
+    await selectTarget();
+    await p.keyboard.press(`${MOD}+v`);
+  };
+  await paste('12 mg\t1,234.5\t1,25\n2026-12-10\t2e-3\t1e999', () => cell(0, 0, 0).click());
+  const values = () => p.evaluate(() => G.groups[0].data.slice(0, 2));
+  assert.deepStrictEqual(await values(), [['', '', 1.25], ['', 0.002, '']]);
+
+  await paste('3,5', () => drag(cell(0, 0, 0), cell(0, 1, 1)));
+  assert.deepStrictEqual(await values(), [[3.5, 3.5, 1.25], [3.5, 3.5, '']]);
+  await paste('10 kg', () => drag(cell(0, 0, 0), cell(0, 1, 1)));
+  assert.deepStrictEqual(await values(), [['', '', 1.25], ['', '', '']]);
+});

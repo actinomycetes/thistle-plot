@@ -23,6 +23,8 @@ working, task recipes, lessons from recent reviews, and open items. Keep it shor
   - −Grp/−Row delete the selected group/row.
   
   Review PR #9 found three data-loss bugs in it, all fixed with regression tests (section 6).
+- **Prepared for v0.22.4:** dataset-specific undo and redo, undoable changes to group and replicate counts, strict
+  spreadsheet paste, result and figure tabs scoped to the active dataset, and restored row-name widths in project files.
 - **Sister apps (separate repos, same maintainer):** Thistle Flow (flow cytometry, `.tflow`), Thistle Notebook
   (embeds TP, compares TP result texts), and a wiki. Contracts with them are listed in section 5.
 
@@ -100,7 +102,7 @@ The grid addresses a cell by its absolute column `g * nReps + r`. Three review f
    Control after Reps/group went from 3 to 1.
 3. **Focus left behind:** clearing the selection while focus stayed in the hidden copy box made the next Ctrl+V paste into
    cell (0,0). Now `_resetGridSel` blurs the box, the box ignores input with no selection, and Undo/Redo keep the
-   selection when the shape is unchanged (`_gridShape`).
+   selection when the shape is unchanged (`restoreHistory` in v0.22.4).
 
 General points:
 - Write the review's exact keyboard and mouse steps as a test, and compare the **whole table**, not only the cells

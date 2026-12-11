@@ -33,11 +33,11 @@ Most tests pool all values in a group's columns. Some tests read columns positio
 - **Type** into any cell. Arrow keys move between cells.
 - **Select** a block of cells by dragging across them with the mouse, by clicking one cell and Shift+clicking another, or with Shift+arrow keys. With a block selected, the arrow keys move back to a single cell and typing starts editing the top-left cell.
 - **Copy / cut** the selection with Ctrl/Cmd+C or X (also in Safari on Mac and iPad); it pastes into a spreadsheet as a table. Cut is undoable with Ctrl/Cmd+Z. **Delete** or Backspace clears selected cells.
-- **Paste** a block from a spreadsheet or TP with Ctrl/Cmd+V; it fills from the selected cell (the top-left cell of a selected block), and the table grows to fit. Pasting a single value into a selected block fills every cell with it.
+- **Paste** a block from a spreadsheet or TP with Ctrl/Cmd+V. It fills from the selected cell (the top-left cell of a selected block), and the table grows to fit. Pasting a single value into a selected block fills every cell with it. Use plain numbers without units or thousands separators. A comma in a number is read as a decimal separator.
 - **Add or remove** groups and rows with Reps/group and Groups, or with +Grp, −Grp, +Row, −Row. −Grp and −Row remove the group(s) or row(s) you selected or last clicked in (a cell, a group name or a row name), not only the last one; with nothing selected they remove the last one. Undo brings them back.
 - **Column width:** drag the right edge of a group name (or of the Row header) to make the columns wider or narrower; double-click the edge to fit the longest text. Widths are saved in the project file.
 - **Rename** a group, row or dataset by double-clicking its name; Enter confirms, Esc cancels.
-- **Undo / Redo** with the ↩/↪ buttons or Ctrl/Cmd+Z and Ctrl/Cmd+Y (or Shift+Ctrl/Cmd+Z).
+- **Undo / Redo** edits to the active data table, including changes to group and replicate counts, with the ↩/↪ buttons or Ctrl/Cmd+Z and Ctrl/Cmd+Y (or Shift+Ctrl/Cmd+Z).
 - **Import CSV** with ⬆ Open CSV…. A first row of text becomes group names; a first column of text (such as `001_control.fcs`), or a first column headed Sample, Name or ID (such as `003`), becomes row names. Each column becomes a group with one replicate.
 - **From Thistle Flow:** in Thistle Flow's Statistics, **📊 Open in Thistle Plot** opens TP in a new browser tab with the statistics table already in it: one row per sample, one column per statistic. It goes into a new dataset named after the Flow workspace, so the table you had open (and any work TP reopened from your last visit) stays as it was; blank cells stay blank. Only the Thistle Flow tab that opened TP can send a table.
 - **⇄ Transpose** (in the Data bar) swaps rows and columns: each row becomes a group and each group becomes a row. With several replicates, each replicate column becomes its own row (named *Group · Rep*). Useful for tables with samples as rows, such as those from Thistle Flow, when you want the samples as groups. Ctrl/Cmd+Z undoes it. Tables of up to 500 rows can be transposed.
@@ -208,7 +208,7 @@ The Widget Connector macro cannot embed TP.
 | No significance brackets | Run a pairwise test first with Auto-plot ticked, or 🔗 from its result; only corrected p < 0.05 gets a bracket. |
 | Test gives an error or NaN | Check the column layout in section 2 and that cells hold numbers, not text. Click 📋 Example beside the test to see the expected layout. |
 
-Known limitations of v0.22.3 (beta):
+Known limitations of v0.22.4 (beta):
 
 - Two-Way ANOVA supports balanced designs only (equal n in every cell). Its Tukey post-hoc corrects within each level of the other factor, not across all simple effects (the result says which).
 - Exponential and power regression are fitted as straight lines on the log scale (not by non-linear least squares).
