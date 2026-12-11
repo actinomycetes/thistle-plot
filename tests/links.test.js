@@ -55,3 +55,29 @@ test('Clear and a new dataset start from the default empty table', async () => {
   assert.strictEqual(r.filled, 0, 'new dataset must be empty');
   assert.strictEqual(r.cleared.split('|')[0], r.fresh);
 });
+
+test('closing the last result and plot leaves the active dataset’s panes empty', async () => {
+  const app = await openApp();
+  const { page } = app;
+  try {
+    const makeTabs = () => page.evaluate(() => {
+      loadExample();
+      addStatTab('Result', '<div>Example result</div>');
+      runPlot();
+    });
+    await makeTabs();
+    await page.locator('#data-strip .tab-add').click();
+    await makeTabs();
+
+    for (const [strip, content] of [['stats-strip', 'stats-content'], ['plot-strip', 'plot-content']]) {
+      await page.locator(`#${strip} .tab-close`).click();
+      assert.strictEqual(await page.locator(`#${content} .tab-page.active`).count(), 0);
+      assert.ok(await page.locator(`#${content} .ph`).isVisible());
+    }
+    await page.locator('#data-strip .ds-tab').first().click();
+    assert.strictEqual(await page.locator('#stats-content .tab-page.active').count(), 1);
+    assert.strictEqual(await page.locator('#plot-content .tab-page.active').count(), 1);
+  } finally {
+    await app.close();
+  }
+});
